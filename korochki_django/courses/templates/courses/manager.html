@@ -1,0 +1,39 @@
+{% extends 'courses/base.html' %}
+{% block content %}
+<h2>Панель администратора</h2>
+
+{% if applications %}
+<table>
+    <tr>
+        <th>Пользователь</th>
+        <th>Курс</th>
+        <th>Дата начала</th>
+        <th>Оплата</th>
+        <th>Статус</th>
+        <th>Действие</th>
+    </tr>
+    {% for app in applications %}
+    <tr>
+        <td>{{ app.user.username }}{% if app.user.profile %}<br>{{ app.user.profile.full_name }}{% endif %}</td>
+        <td>{{ app.course_name }}</td>
+        <td>{{ app.start_date }}</td>
+        <td>{{ app.payment_method }}</td>
+        <td>{{ app.status }}</td>
+        <td>
+            <form method="post" action="{% url 'change_status' app.id %}">
+                {% csrf_token %}
+                <select name="status">
+                    {% for value, text in statuses %}
+                        <option value="{{ value }}" {% if app.status == value %}selected{% endif %}>{{ text }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Изменить</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Заявок пока нет.</p>
+{% endif %}
+{% endblock %}

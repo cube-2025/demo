@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Корочки.есть</title>
+    <link rel="stylesheet" href="{% static 'courses/style.css' %}">
+</head>
+<body>
+<header>
+    <h1>Корочки.есть</h1>
+    <nav>
+        {% if user.is_authenticated %}
+            {% if user.is_staff %}<a href="{% url 'manager' %}">Панель администратора</a>{% endif %}
+            {% if not user.is_staff %}
+                <a href="{% url 'my_applications' %}">Мои заявки</a>
+                <a href="{% url 'create_application' %}">Новая заявка</a>
+            {% endif %}
+            <a href="{% url 'logout' %}">Выйти</a>
+        {% else %}
+            <a href="{% url 'login' %}">Вход</a>
+            <a href="{% url 'register' %}">Регистрация</a>
+        {% endif %}
+    </nav>
+</header>
+
+<main>
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+</body>
+</html>

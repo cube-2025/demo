@@ -1,0 +1,11 @@
+{% extends 'courses/base.html' %}
+{% block content %}
+<h2>Отзыв о качестве образовательных услуг</h2>
+<p>Курс: {{ application.course_name }}</p>
+{% include 'courses/form_errors.html' %}
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Сохранить отзыв</button>
+</form>
+{% endblock %}

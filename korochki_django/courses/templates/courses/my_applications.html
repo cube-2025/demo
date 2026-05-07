@@ -1,0 +1,38 @@
+{% extends 'courses/base.html' %}
+{% block content %}
+<h2>Мои заявки</h2>
+<p><a class="button" href="{% url 'create_application' %}">Сформировать заявку</a></p>
+
+{% if applications %}
+<table>
+    <tr>
+        <th>Курс</th>
+        <th>Дата начала</th>
+        <th>Оплата</th>
+        <th>Статус</th>
+        <th>Отзыв</th>
+    </tr>
+    {% for app in applications %}
+    <tr>
+        <td>{{ app.course_name }}</td>
+        <td>{{ app.start_date }}</td>
+        <td>{{ app.payment_method }}</td>
+        <td>{{ app.status }}</td>
+        <td>
+            {% if app.status == 'Обучение завершено' %}
+                {% if app.review %}
+                    {{ app.review.text }}
+                {% else %}
+                    <a href="{% url 'create_review' app.id %}">Оставить отзыв</a>
+                {% endif %}
+            {% else %}
+                Недоступно
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Заявок пока нет.</p>
+{% endif %}
+{% endblock %}
